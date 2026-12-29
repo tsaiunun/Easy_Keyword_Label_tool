@@ -10,6 +10,7 @@ from PySide6.QtWidgets import *
 
 from audio_panel import AudioPanel
 from batch_panel import BatchPanel
+from marker_srt import MarkerDialog
 from engine import BIN, ROOT, duration, flags, key, load, save, stamp
 from review import export, search, srt
 from video_view import INTERLACED, VideoView, preview_filter, video_info
@@ -172,6 +173,7 @@ class Window(QWidget):
                 button("標記", lambda: self.mark("標記")),
                 button("匯出標記起訖 CSV", lambda: self.csv(True)),
                 button("匯出目前清單", lambda: self.csv(False)),
+                button("標記 SRT", lambda: MarkerDialog(self, DATA).exec()),
             )
         )
         for sig in [
